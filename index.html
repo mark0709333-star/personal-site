@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>李嘉泽 — 个人主页</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #0a0a0f;
+    --surface: rgba(255,255,255,0.03);
+    --surface-hover: rgba(255,255,255,0.06);
+    --border: rgba(255,255,255,0.08);
+    --text: #e8e8ed;
+    --text-secondary: #8888a0;
+    --accent: #6c5ce7;
+    --accent-glow: rgba(108,92,231,0.3);
+    --accent2: #00cec9;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', 'Noto Sans SC', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Canvas background ── */
+  #particles {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 0; pointer-events: none;
+  }
+
+  /* ── Layout ── */
+  .container {
+    position: relative; z-index: 1;
+    max-width: 800px; margin: 0 auto; padding: 0 24px;
+  }
+
+  /* ── Nav ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 16px 24px;
+    background: rgba(10,10,15,0.75);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  nav .nav-inner {
+    max-width: 800px; margin: 0 auto;
+    display: flex; justify-content: flex-end; gap: 32px;
+  }
+  nav a {
+    color: var(--text-secondary); text-decoration: none;
+    font-size: 14px; font-weight: 500; transition: color 0.2s;
+  }
+  nav a:hover { color: var(--text); }
+
+  /* ── Hero ── */
+  .hero {
+    min-height: 100vh; display: flex; align-items: center;
+    padding: 120px 0 80px;
+  }
+  .hero-tag {
+    display: inline-block; padding: 6px 16px;
+    border: 1px solid var(--border); border-radius: 100px;
+    font-size: 13px; color: var(--text-secondary); margin-bottom: 28px;
+    backdrop-filter: blur(10px);
+    background: var(--surface);
+  }
+  .hero h1 {
+    font-size: clamp(40px, 7vw, 72px);
+    font-weight: 700; line-height: 1.15; margin-bottom: 20px;
+    letter-spacing: -0.02em;
+  }
+  .hero h1 .highlight {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero .subtitle {
+    font-size: clamp(16px, 2.5vw, 20px);
+    color: var(--text-secondary); max-width: 500px;
+    font-weight: 400;
+  }
+  .hero .subtitle strong { color: var(--text); font-weight: 600; }
+
+  .scroll-indicator {
+    position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    opacity: 0.5;
+  }
+  .scroll-indicator span { font-size: 11px; letter-spacing: 0.1em; color: var(--text-secondary); text-transform: uppercase; }
+  .scroll-mouse {
+    width: 24px; height: 38px; border: 2px solid var(--text-secondary);
+    border-radius: 12px; position: relative;
+  }
+  .scroll-mouse::after {
+    content: ''; width: 4px; height: 8px; background: var(--text-secondary);
+    border-radius: 2px; position: absolute; top: 6px; left: 50%;
+    transform: translateX(-50%); animation: scroll-wheel 1.8s ease-in-out infinite;
+  }
+  @keyframes scroll-wheel {
+    0% { opacity: 1; top: 6px; } 100% { opacity: 0; top: 22px; }
+  }
+
+  /* ── Sections ── */
+  section { padding: 100px 0; }
+
+  .section-label {
+    font-size: 12px; font-weight: 600; letter-spacing: 0.12em;
+    color: var(--accent); text-transform: uppercase; margin-bottom: 16px;
+  }
+  .section-title {
+    font-size: clamp(28px, 5vw, 40px); font-weight: 700;
+    letter-spacing: -0.02em; margin-bottom: 40px;
+  }
+
+  /* ── About ── */
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+  }
+  .about-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; padding: 28px;
+    transition: background 0.3s, transform 0.3s;
+  }
+  .about-card:hover { background: var(--surface-hover); transform: translateY(-2px); }
+  .about-card .icon { font-size: 28px; margin-bottom: 12px; }
+  .about-card h3 { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+  .about-card p { font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
+
+  .about-text {
+    margin-top: 40px; font-size: 16px; color: var(--text-secondary); line-height: 1.9;
+    max-width: 600px;
+  }
+  .about-text strong { color: var(--text); }
+
+  /* ── Skills ── */
+  .skills-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+  }
+  .skill-group {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; padding: 32px;
+    transition: background 0.3s;
+  }
+  .skill-group:hover { background: var(--surface-hover); }
+  .skill-group h3 {
+    font-size: 18px; font-weight: 600; margin-bottom: 20px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .skill-tag {
+    padding: 6px 14px; border-radius: 100px;
+    font-size: 13px; font-weight: 500;
+    background: rgba(108,92,231,0.12); color: #b8b0f0;
+    border: 1px solid rgba(108,92,231,0.2);
+    transition: all 0.2s;
+  }
+  .skill-tag:hover { background: rgba(108,92,231,0.22); border-color: rgba(108,92,231,0.4); }
+  .skill-tag.accent2 { background: rgba(0,206,201,0.12); color: #80f0ed; border-color: rgba(0,206,201,0.2); }
+  .skill-tag.accent2:hover { background: rgba(0,206,201,0.22); border-color: rgba(0,206,201,0.4); }
+
+  .intersection {
+    margin-top: 20px; padding: 20px 24px;
+    background: linear-gradient(135deg, rgba(108,92,231,0.08), rgba(0,206,201,0.08));
+    border: 1px solid rgba(108,92,231,0.2); border-radius: 16px;
+    text-align: center;
+  }
+  .intersection span {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 600; font-size: 15px;
+  }
+
+  /* ── Contact ── */
+  #contact { text-align: center; }
+  .contact-card {
+    display: inline-block; padding: 32px 48px;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; transition: all 0.3s;
+  }
+  .contact-card:hover { background: var(--surface-hover); border-color: var(--accent); }
+  .contact-card a {
+    color: var(--accent2); text-decoration: none; font-size: 18px; font-weight: 500;
+    transition: color 0.2s;
+  }
+  .contact-card a:hover { color: var(--text); }
+
+  /* ── Footer ── */
+  footer {
+    text-align: center; padding: 40px 0;
+    font-size: 13px; color: var(--text-secondary);
+    border-top: 1px solid var(--border);
+  }
+
+  /* ── Animations ── */
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── Responsive ── */
+  @media (max-width: 600px) {
+    .about-grid, .skills-grid { grid-template-columns: 1fr; }
+    nav .nav-inner { justify-content: center; gap: 24px; }
+    .contact-card { padding: 24px 28px; }
+    .contact-card a { font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#about">关于</a>
+    <a href="#skills">技能</a>
+    <a href="#contact">联系</a>
+  </div>
+</nav>
+
+<div class="container">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div style="position:relative;">
+      <div class="hero-tag">🧠 计算语言学探索者</div>
+      <h1>你好，我是<br><span class="highlight">李嘉泽</span></h1>
+      <p class="subtitle">
+        一个在<strong>语言</strong>与<strong>人工智能</strong>之间搭建桥梁的学生，
+        探索让机器理解人类语言的边界。
+      </p>
+    </div>
+    <div class="scroll-indicator">
+      <div class="scroll-mouse"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="section-label reveal">关于我</div>
+    <h2 class="section-title reveal">语言与科技的交汇处</h2>
+    <div class="about-grid">
+      <div class="about-card reveal">
+        <div class="icon">📚</div>
+        <h3>语言学背景</h3>
+        <p>深耕语言学理论，对语言结构、语义和语用有系统性理解，关注人类语言的深层规律。</p>
+      </div>
+      <div class="about-card reveal">
+        <div class="icon">🤖</div>
+        <h3>AI / 机器学习</h3>
+        <p>掌握机器学习与深度学习基础，对 NLP 模型、Transformer 架构、大语言模型持续跟进。</p>
+      </div>
+      <div class="about-card reveal">
+        <div class="icon">🔬</div>
+        <h3>计算语言学</h3>
+        <p>将语言学知识应用于 NLP 任务，关注形态分析、句法解析、语义理解等计算语言学核心问题。</p>
+      </div>
+      <div class="about-card reveal">
+        <div class="icon">🚀</div>
+        <h3>持续探索</h3>
+        <p>保持对前沿技术的敏感度，在学习中不断拓展技术与人文的交叉视野。</p>
+      </div>
+    </div>
+    <p class="about-text reveal">
+      我是一名对<strong>计算语言学</strong>充满热情的学生。我相信语言是人类智能的核心体现，
+      而让机器理解语言是这个时代最迷人的挑战之一。
+      目前在语言学理论的基础上，系统学习 AI 与机器学习，
+      目标是<strong>将语言学的深刻洞察与 AI 技术相结合</strong>，
+      做出真正理解人类语言的系统。
+    </p>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <div class="section-label reveal">技能</div>
+    <h2 class="section-title reveal">我的工具箱</h2>
+    <div class="skills-grid">
+      <div class="skill-group reveal">
+        <h3>🤖 AI & 机器学习</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">PyTorch</span>
+          <span class="skill-tag">Transformers</span>
+          <span class="skill-tag">NLP</span>
+          <span class="skill-tag">Scikit-learn</span>
+          <span class="skill-tag">深度学习</span>
+          <span class="skill-tag">LLM</span>
+          <span class="skill-tag">Prompt Engineering</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <h3>🗣️ 语言学</h3>
+        <div class="skill-tags">
+          <span class="skill-tag accent2">句法学</span>
+          <span class="skill-tag accent2">语义学</span>
+          <span class="skill-tag accent2">语用学</span>
+          <span class="skill-tag accent2">形态学</span>
+          <span class="skill-tag accent2">语音学</span>
+          <span class="skill-tag accent2">语料库语言学</span>
+          <span class="skill-tag accent2">语言类型学</span>
+        </div>
+      </div>
+    </div>
+    <div class="intersection reveal">
+      <span>🔗 AI × 语言学 — 计算语言学 · 自然语言处理 · 人机交互</span>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="section-label reveal">联系我</div>
+    <h2 class="section-title reveal">Say Hi 👋</h2>
+    <p style="color:var(--text-secondary);margin-bottom:32px;" class="reveal">
+      如果你对计算语言学、NLP 或 AI 感兴趣，欢迎交流
+    </p>
+    <div class="contact-card reveal">
+      <a href="mailto:mark070933@gmail.com">mark070933@gmail.com</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 李嘉泽 — Built with curiosity</p>
+  </footer>
+
+</div>
+
+<script>
+  // ── Particle background ──
+  const canvas = document.getElementById('particles');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  class Particle {
+    constructor() {
+      this.reset();
+      this.y = Math.random() * canvas.height;
+    }
+    reset() {
+      this.x = Math.random() * canvas.width;
+      this.y = -10;
+      this.size = Math.random() * 1.5 + 0.5;
+      this.speed = Math.random() * 0.5 + 0.2;
+      this.opacity = Math.random() * 0.5 + 0.1;
+      this.hue = Math.random() > 0.5 ? 255 : 170; // purple or teal
+    }
+    update() {
+      this.y += this.speed;
+      if (this.y > canvas.height + 10) this.reset();
+    }
+    draw() {
+      ctx.fillStyle = `hsla(${this.hue}, 70%, 65%, ${this.opacity})`;
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  const PARTICLE_COUNT = 80;
+  for (let i = 0; i < PARTICLE_COUNT; i++) {
+    particles.push(new Particle());
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(p => { p.update(); p.draw(); });
+    // Draw connections
+    for (let i = 0; i < particles.length; i++) {
+      for (let j = i + 1; j < particles.length; j++) {
+        const dx = particles[i].x - particles[j].x;
+        const dy = particles[i].y - particles[j].y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 120) {
+          ctx.strokeStyle = `rgba(108,92,231,${0.06 * (1 - dist/120)})`;
+          ctx.lineWidth = 0.5;
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(animate);
+  }
+  animate();
+
+  // ── Scroll reveal ──
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+  reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
